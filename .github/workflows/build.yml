@@ -3,6 +3,9 @@ on: [push, workflow_dispatch]
 jobs:
   build:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: geldmod
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -11,4 +14,4 @@ jobs:
         with: { gradle-version: '8.8' }
       - run: gradle build --stacktrace
       - uses: actions/upload-artifact@v4
-        with: { name: geldmod-jar, path: build/libs/*.jar }
+        with: { name: geldmod-jar, path: geldmod/build/libs/*.jar }
